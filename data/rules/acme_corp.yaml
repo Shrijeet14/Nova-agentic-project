@@ -1,0 +1,47 @@
+# ACME Corporation Ltd. — strict customer ruleset
+# Used to validate every incoming trade document.
+# Violations trigger a draft amendment email to the supplier.
+
+consignee_name:
+  required: true
+  exact_value: "ACME Corporation Ltd."
+  # Any variation — missing period, different spacing — is a mismatch
+
+hs_code:
+  required: true
+  allowed_values:
+    - "7208.10"
+    - "7208.25"
+    - "7208.26"
+    - "7208.27"
+  # Only hot-rolled steel flat products accepted. 7209.x (cold-rolled) is NOT allowed.
+
+incoterms:
+  required: true
+  allowed_values:
+    - "CIF"
+    - "CFR"
+  # ACME only accepts CIF or CFR. FOB, EXW, DAP, DDP etc. are all mismatches.
+
+port_of_discharge:
+  required: true
+  exact_value: "Port of Mumbai (INNSA)"
+  # Must match exactly. "INNSA", "Nhava Sheva", "Mumbai Port" are all mismatches.
+
+port_of_loading:
+  required: true
+  description: "Any valid port of loading is accepted"
+
+invoice_number:
+  required: true
+  description: "Must be a non-empty invoice reference"
+
+gross_weight:
+  required: true
+  max_kg: 25000
+  description: "Must include a unit (e.g. KG, MT, lbs)"
+
+description_of_goods:
+  required: true
+  must_contain: "steel"
+  # Description must reference steel. Generic descriptions like "General Cargo" fail.

@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# SQLite runtime files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+scripts
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# OS
+.DS_Store
+
+# Virtual envs
+.venv/
+/venv/

@@ -1,0 +1,32 @@
+# Default customer ruleset — used when no customer-specific file exists.
+# Each field key matches an ExtractionResult field name.
+# Rules are checked by the ValidatorAgent LLM against extracted values.
+
+consignee_name:
+  required: true
+  description: "Consignee must be a non-empty company or individual name"
+
+hs_code:
+  required: true
+  format: "6-10 digit HS code, optionally with dots (e.g. 7208.10 or 72081000)"
+
+incoterms:
+  required: true
+  allowed_values: ["EXW", "FCA", "CPT", "CIP", "DAP", "DPU", "DDP", "FAS", "FOB", "CFR", "CIF"]
+
+port_of_loading:
+  required: true
+
+port_of_discharge:
+  required: true
+
+invoice_number:
+  required: true
+
+gross_weight:
+  required: true
+  description: "Must include a unit (e.g. kg, MT, lbs)"
+
+description_of_goods:
+  required: true
+  description: "Must be a meaningful description, not blank or 'N/A'"
